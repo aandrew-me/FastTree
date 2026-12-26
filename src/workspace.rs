@@ -64,6 +64,7 @@ enum SearchResults {
 }
 
 pub(crate) struct Workspace {
+    app_icon: Arc<Image>,
     path: Entity<InputState>,
     search: Entity<InputState>,
     tree: Option<Arc<Tree>>,
@@ -124,6 +125,10 @@ impl Workspace {
             }),
         ];
         Self {
+            app_icon: Arc::new(Image::from_bytes(
+                ImageFormat::Svg,
+                include_bytes!("../assets/fasttree.svg").to_vec(),
+            )),
             path,
             search,
             tree: None,
@@ -640,12 +645,11 @@ impl Workspace {
     fn toolbar(&self, cx: &mut Context<Self>) -> impl IntoElement {
         let running = self.scan_cancel.is_some();
         let dark = cx.theme().is_dark();
-        let accent = cx.theme().primary;
         div()
             .flex()
             .items_center()
             .gap_2()
-            .child(Icon::new(AssetIcon::FolderTree).text_color(accent))
+            .child(img(self.app_icon.clone()).size_6().flex_none())
             .child(
                 div()
                     .text_lg()
