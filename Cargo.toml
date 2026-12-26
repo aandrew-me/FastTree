@@ -1,0 +1,28 @@
+[package]
+name = "fasttree"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+gpui-kit = { version = "1.0.0", default-features = false, features = ["gpui-pre", "component", "assets", "x11"] }
+
+[target."cfg(windows)".dependencies]
+ntfs-reader = { version = "0.6.0", features = ["internals"] }
+rayon = "1.11"
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_IO", "Win32_System_Ioctl", "Win32_System_SystemInformation", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+
+[profile.dev]
+debug = false
+incremental = false
+strip = "debuginfo"
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 0
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
